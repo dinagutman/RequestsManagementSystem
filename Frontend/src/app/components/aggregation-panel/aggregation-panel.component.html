@@ -1,0 +1,53 @@
+<div class="aggregation-panel card">
+  <h2 class="panel-title">{{ 'AGGREGATION.TITLE' | translate }}</h2>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <app-loading-spinner [message]="'AGGREGATION.LOADING' | translate"></app-loading-spinner>
+    </div>
+  }
+  @else if (error()) {
+    <div class="error-state">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error() }}</p>
+      <button class="btn btn-primary" (click)="loadAggregations()">{{ 'COMMON.RETRY' | translate }}</button>
+    </div>
+  }
+  @else if (aggregation()) {
+    <div class="stats-container">
+      <div class="stat-card total">
+        <span class="stat-value">{{ aggregation()!.totalCount | number }}</span>
+        <span class="stat-label">{{ 'AGGREGATION.TOTAL_REQUESTS' | translate }}</span>
+      </div>
+
+      <div class="stat-card total">
+        <span class="stat-value">{{ aggregation()!.unassignedOpenCount | number }}</span>
+        <span class="stat-label">{{ 'AGGREGATION.UNASSIGNED_OPEN' | translate }}</span>
+      </div>
+
+      <div class="stat-group">
+        <h3>{{ 'AGGREGATION.BY_STATUS' | translate }}</h3>
+        <div class="stat-items">
+          @for (status of statuses; track status) {
+            <div class="stat-item" [ngClass]="getStatusStatClass(status)">
+              <span class="stat-value">{{ aggregation()!.statusCounts[status] || 0 | number }}</span>
+              <span class="stat-label">{{ getStatusTranslationKey(status) | translate }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="stat-group">
+        <h3>{{ 'AGGREGATION.BY_PRIORITY' | translate }}</h3>
+        <div class="stat-items">
+          @for (priority of priorities; track priority) {
+            <div class="stat-item" [ngClass]="getPriorityStatClass(priority)">
+              <span class="stat-value">{{ aggregation()!.priorityCounts[priority] || 0 | number }}</span>
+              <span class="stat-label">{{ getPriorityTranslationKey(priority) | translate }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

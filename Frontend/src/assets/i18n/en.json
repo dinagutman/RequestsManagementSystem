@@ -1,0 +1,112 @@
+{
+  "APP": {
+    "TITLE": "Requests Management System",
+    "USER_NAME": "User",
+    "USER_NAME_PLACEHOLDER": "Name recorded in the history"
+  },
+  "COMMON": {
+    "LOADING": "Loading...",
+    "ERROR": "Error",
+    "RETRY": "Try again",
+    "CLEAR_FILTERS": "Clear filters",
+    "ALL": "All",
+    "FILTERED": "Filtered",
+    "CLOSE": "Close"
+  },
+  "AGGREGATION": {
+    "TITLE": "Summary",
+    "LOADING": "Loading summary data...",
+    "TOTAL_REQUESTS": "Total requests",
+    "UNASSIGNED_OPEN": "Open, unassigned",
+    "BY_STATUS": "By status",
+    "BY_PRIORITY": "By priority"
+  },
+  "REQUESTS": {
+    "TITLE": "Requests",
+    "FOUND": "Found {{count}} requests",
+    "LOADING": "Loading requests...",
+    "NO_RESULTS": "No requests found",
+    "UPDATED": "Status of request {{id}} updated",
+    "UPDATED_BY_OTHER": "Request {{id}} was updated by another user. Data was reloaded - check and try again.",
+    "UPDATE_ERROR": "Update error"
+  },
+  "BULK": {
+    "SELECTED": "{{count}} selected (max {{max}})",
+    "NEW_STATUS": "New status",
+    "APPLY": "Update selected",
+    "CLEAR": "Clear selection",
+    "RESULT": "Updated {{succeeded}} of {{total}}. Conflicts: {{conflicts}}, not allowed: {{invalid}}, not found: {{notFound}}"
+  },
+  "HISTORY": {
+    "OPEN": "Change history of request {{id}}",
+    "TITLE": "Change history - request {{id}}",
+    "LOADING": "Loading history...",
+    "EMPTY": "No status changes yet",
+    "CHANGED_AT": "When",
+    "FROM": "From",
+    "TO": "To",
+    "CHANGED_BY": "By"
+  },
+  "TABLE": {
+    "ID": "ID",
+    "TITLE": "Title",
+    "ORGANIZATION": "Organization",
+    "ASSIGNED_TO": "Assigned to",
+    "UNASSIGNED": "Unassigned",
+    "STATUS": "Status",
+    "PRIORITY": "Priority",
+    "CREATED_AT": "Created at",
+    "UPDATED_AT": "Last update",
+    "HISTORY": "History",
+    "SELECT_ALL": "Select all requests on this page",
+    "SELECT_ROW": "Select request {{id}}"
+  },
+  "FILTERS": {
+    "TITLE": "Filters",
+    "STATUS": "Status",
+    "PRIORITY": "Priority",
+    "ORGANIZATION": "Organization",
+    "ASSIGNED_TO": "Assigned to",
+    "CREATED_FROM": "From",
+    "CREATED_TO": "To",
+    "DATE_RANGE": "Date Range",
+    "SORT_BY": "Sort by",
+    "TOGGLE_SORT": "Toggle sort direction",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Search by title or organization name..."
+  },
+  "PAGINATION": {
+    "FIRST": "First",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
+    "LAST": "Last",
+    "PAGE_OF": "Page {{current}} of {{total}}",
+    "GO_TO_FIRST": "Go to first page",
+    "GO_TO_PREVIOUS": "Go to previous page",
+    "GO_TO_NEXT": "Go to next page",
+    "GO_TO_LAST": "Go to last page",
+    "PAGE_NUMBER": "Page {{page}}",
+    "PAGE_NAVIGATION": "Page navigation",
+    "PAGE_NUMBERS": "Page numbers"
+  },
+  "STATUS": {
+    "NEW": "New",
+    "IN_PROGRESS": "In Progress",
+    "WAITING": "Waiting",
+    "COMPLETED": "Completed"
+  },
+  "PRIORITY": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "HIGH": "High"
+  },
+  "SORT": {
+    "CREATED_AT": "Created at",
+    "UPDATED_AT": "Updated at",
+    "TITLE": "Title",
+    "ORGANIZATION": "Organization",
+    "ASSIGNED_TO": "Assigned to",
+    "STATUS": "Status",
+    "PRIORITY": "Priority"
+  }
+}

@@ -1,0 +1,93 @@
+<div class="requests-list card">
+  <!-- Search Bar - Top Hero with Clear Filters -->
+  <app-search-bar 
+    [(searchTerm)]="searchTerm"
+    [hasActiveFilters]="hasActiveFilters()"
+    (clearFilters)="onClearFilters()"/>
+
+  <!-- Filter Cards -->
+  <div class="filters-section">
+    <app-filters
+      [(selectedStatus)]="selectedStatus"
+      [(selectedPriority)]="selectedPriority"
+      [(organizationName)]="organizationName"
+      [(assignedTo)]="assignedTo"
+      [(createdFrom)]="createdFrom"
+      [(createdTo)]="createdTo"
+      [(sortBy)]="sortBy"
+      [(sortDescending)]="sortDescending"/>
+  </div>
+
+  @if (notice(); as n) {
+    <div class="notice" [ngClass]="'notice-' + n.type" role="status" aria-live="polite">
+      <span>{{ n.key | translate:n.params }}@if (n.text) {: {{ n.text }}}</span>
+      <button type="button" class="notice-close" (click)="notice.set(null)" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  }
+
+  @if (selectedIds().size > 0) {
+    <div class="bulk-bar">
+      <span>{{ 'BULK.SELECTED' | translate:{ count: selectedIds().size, max: maxBulk } }}</span>
+      <select #bulkSelect class="filter-select" (change)="onBulkStatusChange(bulkSelect.value)" [attr.aria-label]="'BULK.NEW_STATUS' | translate">
+        <option value="">{{ 'BULK.NEW_STATUS' | translate }}</option>
+        @for (opt of statusOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.labelKey | translate }}</option>
+        }
+      </select>
+      <button class="btn btn-primary" [disabled]="bulkStatus() === null || updatingRequestIds().size > 0" (click)="onBulkUpdate()">
+        {{ 'BULK.APPLY' | translate }}
+      </button>
+      <button class="btn btn-secondary" (click)="onSelectAllToggle(false)">{{ 'BULK.CLEAR' | translate }}</button>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <app-loading-spinner [message]="'REQUESTS.LOADING' | translate" />
+  } @else if (error()) {
+    <div class="error-state">
+      <span class="material-icons error-icon">warning</span>
+      <p>{{ error() }}</p>
+      <button class="btn btn-primary" (click)="loadRequests()">{{ 'COMMON.RETRY' | translate }}</button>
+    </div>
+  } @else if (requests().length === 0) {
+    <div class="empty-state">
+      <span class="material-icons empty-icon">inbox</span>
+      <p>{{ 'REQUESTS.NO_RESULTS' | translate }}</p>
+      @if (hasActiveFilters()) {
+        <button class="btn btn-secondary" (click)="onClearFilters()">{{ 'COMMON.CLEAR_FILTERS' | translate }}</button>
+      }
+    </div>
+  } @else {
+    <div class="results-info">
+      <span>{{ 'REQUESTS.FOUND' | translate:{ count: totalCount() } }}</span>
+      @if (hasActiveFilters()) {
+        <span class="active-filters">({{ 'COMMON.FILTERED' | translate }})</span>
+      }
+    </div>
+
+    <app-requests-table
+      [requests]="requests()"
+      [sortBy]="sortBy()"
+      [sortDescending]="sortDescending()"
+      [updatingRequestIds]="updatingRequestIds()"
+      [selectedIds]="selectedIds()"
+      (sortChange)="onSortChange($event)"
+      (statusUpdate)="onStatusUpdate($event)"
+      (selectionToggle)="onSelectionToggle($event)"
+      (selectAllToggle)="onSelectAllToggle($event)"
+      (historyOpen)="onHistoryOpen($event)"/>
+
+    @if (totalPages() > 1) {
+      <app-pagination
+        [pageNumber]="pageNumber()"
+        [totalPages]="totalPages()"
+        (pageChange)="onPageChange($event)"/>
+    }
+  }
+</div>
+
+@if (historyRequest(); as request) {
+  <app-request-history [request]="request" (closed)="onHistoryClose()" />
+}

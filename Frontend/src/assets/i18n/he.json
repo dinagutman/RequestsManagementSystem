@@ -1,0 +1,112 @@
+{
+  "APP": {
+    "TITLE": "מערכת ניהול פניות",
+    "USER_NAME": "משתמש",
+    "USER_NAME_PLACEHOLDER": "שם שיירשם בהיסטוריה"
+  },
+  "COMMON": {
+    "LOADING": "טוען...",
+    "ERROR": "שגיאה",
+    "RETRY": "נסה שוב",
+    "CLEAR_FILTERS": "נקה סינונים",
+    "ALL": "הכל",
+    "FILTERED": "מסונן",
+    "CLOSE": "סגור"
+  },
+  "AGGREGATION": {
+    "TITLE": "סיכום נתונים",
+    "LOADING": "טוען נתונים מסכמים...",
+    "TOTAL_REQUESTS": "סה\"כ פניות",
+    "UNASSIGNED_OPEN": "פתוחות ללא מטפל",
+    "BY_STATUS": "לפי סטטוס",
+    "BY_PRIORITY": "לפי עדיפות"
+  },
+  "REQUESTS": {
+    "TITLE": "פניות",
+    "FOUND": "נמצאו {{count}} פניות",
+    "LOADING": "טוען פניות...",
+    "NO_RESULTS": "לא נמצאו פניות",
+    "UPDATED": "הסטטוס של פנייה {{id}} עודכן",
+    "UPDATED_BY_OTHER": "פנייה {{id}} עודכנה על ידי משתמש אחר. הנתונים נטענו מחדש - בדקו ונסו שוב.",
+    "UPDATE_ERROR": "שגיאה בעדכון"
+  },
+  "BULK": {
+    "SELECTED": "נבחרו {{count}} פניות (עד {{max}})",
+    "NEW_STATUS": "סטטוס חדש",
+    "APPLY": "עדכן נבחרות",
+    "CLEAR": "בטל בחירה",
+    "RESULT": "עודכנו {{succeeded}} מתוך {{total}}. התנגשויות: {{conflicts}}, מעבר לא מותר: {{invalid}}, לא נמצאו: {{notFound}}"
+  },
+  "HISTORY": {
+    "OPEN": "היסטוריית שינויים של פנייה {{id}}",
+    "TITLE": "היסטוריית שינויים - פנייה {{id}}",
+    "LOADING": "טוען היסטוריה...",
+    "EMPTY": "לא בוצעו שינויי סטטוס בפנייה זו",
+    "CHANGED_AT": "מועד",
+    "FROM": "מסטטוס",
+    "TO": "לסטטוס",
+    "CHANGED_BY": "בוצע על ידי"
+  },
+  "TABLE": {
+    "ID": "מזהה",
+    "TITLE": "כותרת",
+    "ORGANIZATION": "ארגון",
+    "ASSIGNED_TO": "מטפל",
+    "UNASSIGNED": "לא שויך",
+    "STATUS": "סטטוס",
+    "PRIORITY": "עדיפות",
+    "CREATED_AT": "תאריך יצירה",
+    "UPDATED_AT": "עדכון אחרון",
+    "HISTORY": "היסטוריה",
+    "SELECT_ALL": "בחר את כל הפניות בעמוד",
+    "SELECT_ROW": "בחר פנייה {{id}}"
+  },
+  "FILTERS": {
+    "TITLE": "סינון",
+    "STATUS": "סטטוס",
+    "PRIORITY": "עדיפות",
+    "ORGANIZATION": "ארגון",
+    "ASSIGNED_TO": "מטפל",
+    "CREATED_FROM": "מתאריך",
+    "CREATED_TO": "עד תאריך",
+    "DATE_RANGE": "טווח תאריכים",
+    "SORT_BY": "מיון",
+    "TOGGLE_SORT": "החלף כיוון מיון",
+    "SEARCH": "חיפוש",
+    "SEARCH_PLACEHOLDER": "חיפוש בכותרת או שם ארגון..."
+  },
+  "PAGINATION": {
+    "FIRST": "ראשון",
+    "PREVIOUS": "הקודם",
+    "NEXT": "הבא",
+    "LAST": "אחרון",
+    "PAGE_OF": "עמוד {{current}} מתוך {{total}}",
+    "GO_TO_FIRST": "עבור לעמוד הראשון",
+    "GO_TO_PREVIOUS": "עבור לעמוד הקודם",
+    "GO_TO_NEXT": "עבור לעמוד הבא",
+    "GO_TO_LAST": "עבור לעמוד האחרון",
+    "PAGE_NUMBER": "עמוד {{page}}",
+    "PAGE_NAVIGATION": "ניווט בין עמודים",
+    "PAGE_NUMBERS": "מספרי עמודים"
+  },
+  "STATUS": {
+    "NEW": "חדש",
+    "IN_PROGRESS": "בטיפול",
+    "WAITING": "ממתין",
+    "COMPLETED": "הושלם"
+  },
+  "PRIORITY": {
+    "LOW": "נמוכה",
+    "MEDIUM": "בינונית",
+    "HIGH": "גבוהה"
+  },
+  "SORT": {
+    "CREATED_AT": "תאריך יצירה",
+    "UPDATED_AT": "תאריך עדכון",
+    "TITLE": "כותרת",
+    "ORGANIZATION": "ארגון",
+    "ASSIGNED_TO": "מטפל",
+    "STATUS": "סטטוס",
+    "PRIORITY": "עדיפות"
+  }
+}

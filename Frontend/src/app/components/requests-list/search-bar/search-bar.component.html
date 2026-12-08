@@ -1,0 +1,25 @@
+<div class="search-container">
+  <div class="search-row">
+    <div class="search-box">
+      <span class="material-icons search-icon">search</span>
+      <input 
+        #searchInput
+        id="search-input"
+        type="search" 
+        class="search-input"
+        [placeholder]="'FILTERS.SEARCH_PLACEHOLDER' | translate"
+        [value]="searchTerm()"
+        (input)="onInput(searchInput.value)"
+        [attr.aria-label]="'FILTERS.SEARCH_PLACEHOLDER' | translate"
+      >
+    </div>
+    <button 
+      class="clear-filters-btn" 
+      [class.disabled]="!hasActiveFilters()"
+      [disabled]="!hasActiveFilters()"
+      (click)="onClearFilters()">
+      <span class="material-icons">clear_all</span>
+      {{ 'COMMON.CLEAR_FILTERS' | translate }}
+    </button>
+  </div>
+</div>

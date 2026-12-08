@@ -1,0 +1,107 @@
+<div class="filters-cards">
+  <!-- Status & Priority Card -->
+  <div class="filter-card">
+    <div class="card-header">
+      <span class="material-icons">tune</span>
+      <span>{{ 'FILTERS.STATUS' | translate }} / {{ 'FILTERS.PRIORITY' | translate }}</span>
+    </div>
+    <div class="card-body">
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.STATUS' | translate }}</label>
+        <app-custom-select
+          [options]="statusSelectOptions()"
+          [value]="statusValue()"
+          [placeholder]="'COMMON.ALL' | translate"
+          (valueChange)="onStatusChange($event)"
+        />
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.PRIORITY' | translate }}</label>
+        <app-custom-select
+          [options]="prioritySelectOptions()"
+          [value]="priorityValue()"
+          [placeholder]="'COMMON.ALL' | translate"
+          (valueChange)="onPriorityChange($event)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Organization & Assignee Card -->
+  <div class="filter-card">
+    <div class="card-header">
+      <span class="material-icons">business</span>
+      <span>{{ 'FILTERS.ORGANIZATION' | translate }} / {{ 'FILTERS.ASSIGNED_TO' | translate }}</span>
+    </div>
+    <div class="card-body">
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.ORGANIZATION' | translate }}</label>
+        <app-custom-select
+          [options]="organizationSelectOptions()"
+          [value]="organizationValue()"
+          [placeholder]="'COMMON.ALL' | translate"
+          (valueChange)="onOrganizationChange($event)"
+        />
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.ASSIGNED_TO' | translate }}</label>
+        <app-custom-select
+          [options]="assigneeSelectOptions()"
+          [value]="assigneeValue()"
+          [placeholder]="'COMMON.ALL' | translate"
+          (valueChange)="onAssignedToChange($event)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Date Range Card -->
+  <div class="filter-card">
+    <div class="card-header">
+      <span class="material-icons">date_range</span>
+      <span>{{ 'FILTERS.DATE_RANGE' | translate }}</span>
+    </div>
+    <div class="card-body">
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.CREATED_FROM' | translate }}</label>
+        <input
+          #fromInput
+          type="date"
+          [value]="createdFrom() ?? ''"
+          [max]="createdTo() ?? ''"
+          (change)="onCreatedFromChange(fromInput.value)"
+        >
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">{{ 'FILTERS.CREATED_TO' | translate }}</label>
+        <input
+          #toInput
+          type="date"
+          [value]="createdTo() ?? ''"
+          [min]="createdFrom() ?? ''"
+          (change)="onCreatedToChange(toInput.value)"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Sort Card -->
+  <div class="filter-card filter-card-small">
+    <div class="card-header">
+      <span class="material-icons">sort</span>
+      <span>{{ 'FILTERS.SORT_BY' | translate }}</span>
+    </div>
+    <div class="card-body">
+      <div class="filter-group">
+        <app-custom-select
+          [options]="sortSelectOptions()"
+          [value]="sortValue()"
+          (valueChange)="onSortChange($event)"
+        />
+      </div>
+      <button class="sort-direction-btn" (click)="onToggleSortDirection()">
+        <span class="material-icons">{{ sortDescending() ? 'arrow_downward' : 'arrow_upward' }}</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<nav class="pagination" role="navigation" [attr.aria-label]="'PAGINATION.PAGE_NAVIGATION' | translate">
+  <button appPaginationButton
+    labelKey="PAGINATION.FIRST"
+    ariaLabelKey="PAGINATION.GO_TO_FIRST"
+    [disabled]="pageNumber() === 1"
+    [page]="1"
+    (pageChange)="onPageChange($event)">
+  </button>
+
+  <button appPaginationButton
+    labelKey="PAGINATION.PREVIOUS"
+    ariaLabelKey="PAGINATION.GO_TO_PREVIOUS"
+    [disabled]="pageNumber() === 1"
+    [page]="pageNumber() - 1"
+    (pageChange)="onPageChange($event)">
+  </button>
+
+  <div class="page-numbers" role="group" [attr.aria-label]="'PAGINATION.PAGE_NUMBERS' | translate">
+    @for (page of getPageNumbers(); track page) {
+      <button 
+        class="page-btn"
+        [class.active]="page === pageNumber()"
+        [attr.aria-current]="page === pageNumber() ? 'page' : null"
+        [attr.aria-label]="'PAGINATION.PAGE_NUMBER' | translate:{ page: page }"
+        (click)="onPageChange(page)"
+      >{{ page }}</button>
+    }
+  </div>
+
+  <button appPaginationButton
+    labelKey="PAGINATION.NEXT"
+    ariaLabelKey="PAGINATION.GO_TO_NEXT"
+    [disabled]="pageNumber() === totalPages()"
+    [page]="pageNumber() + 1"
+    (pageChange)="onPageChange($event)">
+  </button>
+
+  <button appPaginationButton
+    labelKey="PAGINATION.LAST"
+    ariaLabelKey="PAGINATION.GO_TO_LAST"
+    [disabled]="pageNumber() === totalPages()"
+    [page]="totalPages()"
+    (pageChange)="onPageChange($event)">
+  </button>
+
+  <span class="page-info" aria-live="polite">
+    {{ 'PAGINATION.PAGE_OF' | translate:{ current: pageNumber(), total: totalPages() } }}
+  </span>
+</nav>

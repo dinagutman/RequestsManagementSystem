@@ -1,0 +1,44 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+<div class="dialog card" role="dialog" aria-modal="true" aria-labelledby="history-title">
+  <header class="dialog-header">
+    <h2 id="history-title">{{ 'HISTORY.TITLE' | translate:{ id: request().id } }}</h2>
+    <button type="button" class="close-btn" (click)="closed.emit()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <span class="material-icons">close</span>
+    </button>
+  </header>
+  <p class="subtitle">{{ request().title }}</p>
+
+  @if (isLoading()) {
+    <app-loading-spinner [message]="'HISTORY.LOADING' | translate" />
+  } @else if (error()) {
+    <div class="state error">
+      <p>{{ error() }}</p>
+      <button class="btn btn-primary" (click)="load()">{{ 'COMMON.RETRY' | translate }}</button>
+    </div>
+  } @else if (entries().length === 0) {
+    <div class="state">
+      <p>{{ 'HISTORY.EMPTY' | translate }}</p>
+    </div>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>{{ 'HISTORY.CHANGED_AT' | translate }}</th>
+          <th>{{ 'HISTORY.FROM' | translate }}</th>
+          <th>{{ 'HISTORY.TO' | translate }}</th>
+          <th>{{ 'HISTORY.CHANGED_BY' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of entries(); track entry.id) {
+          <tr>
+            <td class="date-cell">{{ format(entry.changedAt) }}</td>
+            <td>{{ StatusTranslationKeys[entry.previousStatus] | translate }}</td>
+            <td>{{ StatusTranslationKeys[entry.newStatus] | translate }}</td>
+            <td>{{ entry.changedBy }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

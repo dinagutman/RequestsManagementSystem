@@ -1,0 +1,164 @@
+/* ========================================
+   App Layout - Clean Structure
+   ======================================== */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Header - Fresh & Modern
+   ======================================== */
+
+.app-header {
+  background: var(--accent-gradient);
+  color: var(--text-white);
+  padding: 0 var(--space-xl);
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.2);
+
+  h1 {
+    font-family: var(--font-primary);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    letter-spacing: -0.5px;
+
+    &::before {
+      content: '🌿';
+      font-size: 26px;
+    }
+  }
+}
+
+/* User Input Box */
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-white);
+    margin: 0;
+    text-transform: none;
+  }
+
+  input {
+    padding: 8px 14px;
+    min-width: 160px;
+    font-size: var(--text-sm);
+    border: none;
+    border-radius: var(--radius-full);
+    background: white;
+    box-shadow: var(--shadow-sm);
+
+    &:focus {
+      box-shadow: var(--shadow-md), 0 0 0 3px rgba(255,255,255,0.3);
+    }
+  }
+}
+
+/* Language Switch */
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  margin-left: var(--space-md);
+
+  button {
+    padding: 6px 12px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: var(--text-white);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    &.active {
+      background: white;
+      color: var(--accent);
+      border-color: white;
+    }
+  }
+}
+
+/* ========================================
+   Main Content Area
+   ======================================== */
+
+.app-content {
+  flex: 1;
+  padding: var(--space-xl);
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.4s var(--ease);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .app-content {
+    padding: var(--space-lg);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--space-md);
+    height: auto;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+
+    h1 {
+      font-size: var(--text-lg);
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .user-box {
+    width: 100%;
+    justify-content: center;
+
+    input {
+      flex: 1;
+      min-width: auto;
+    }
+  }
+
+  .lang-switch {
+    margin: 0;
+  }
+
+  .app-content {
+    padding: var(--space-md);
+  }
+}

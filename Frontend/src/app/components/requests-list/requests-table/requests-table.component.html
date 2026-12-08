@@ -1,0 +1,128 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th class="select-cell">
+          <input
+            type="checkbox"
+            [checked]="allSelected()"
+            (change)="selectAllToggle.emit(!allSelected())"
+            [attr.aria-label]="'TABLE.SELECT_ALL' | translate"
+          >
+        </th>
+        <th appSortableHeader labelKey="TABLE.ID" field="id"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">tag</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.TITLE" field="title"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">description</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.ORGANIZATION" field="organizationName"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">business</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.ASSIGNED_TO" field="assignedTo"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">person</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.STATUS" field="status"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">pending_actions</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.PRIORITY" field="priority"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">flag</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.CREATED_AT" field="createdAt"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">event</span>
+        </th>
+        <th appSortableHeader labelKey="TABLE.UPDATED_AT" field="updatedAt"
+          [sortBy]="sortBy()" [sortDescending]="sortDescending()" (sortChange)="onSortChange($event)">
+          <span class="header-icon material-icons">update</span>
+        </th>
+        <th class="action-cell">
+          <span class="header-icon material-icons">history</span>
+          {{ 'TABLE.HISTORY' | translate }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (request of requests(); track request.id) {
+        <tr [class.updating]="updatingRequestIds().has(request.id)" [class.selected]="selectedIds().has(request.id)">
+          <td class="select-cell">
+            <input
+              type="checkbox"
+              [checked]="selectedIds().has(request.id)"
+              (change)="selectionToggle.emit(request)"
+              [attr.aria-label]="'TABLE.SELECT_ROW' | translate:{ id: request.id }"
+            >
+          </td>
+          <td class="id-cell">
+            <span class="id-badge">#{{ request.id }}</span>
+          </td>
+          <td class="title-cell" [title]="request.title">
+            <span class="cell-icon material-icons">article</span>
+            {{ request.title }}
+          </td>
+          <td>
+            <span class="cell-icon material-icons">apartment</span>
+            {{ request.organizationName }}
+          </td>
+          <td>
+            <span class="cell-icon material-icons">{{ request.assignedTo ? 'person' : 'person_off' }}</span>
+            {{ request.assignedTo ?? ('TABLE.UNASSIGNED' | translate) }}
+          </td>
+          <td>
+            <!-- Only the current status and the transitions the server allows are offered. -->
+            <div class="status-wrapper">
+              <span class="status-icon material-icons" [ngClass]="StatusCssClasses[request.status]">
+                {{ StatusIcons[request.status] }}
+              </span>
+              <select
+                #statusSelect
+                [value]="request.status"
+                (change)="onStatusSelect(request, statusSelect)"
+                [disabled]="updatingRequestIds().has(request.id)"
+                class="status-select"
+                [ngClass]="StatusCssClasses[request.status]"
+                [attr.aria-label]="'TABLE.STATUS' | translate"
+              >
+                <option [value]="request.status">{{ StatusTranslationKeys[request.status] | translate }}</option>
+                @for (next of request.allowedNextStatuses; track next) {
+                  <option [value]="next">{{ StatusTranslationKeys[next] | translate }}</option>
+                }
+              </select>
+            </div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="PriorityCssClasses[request.priority]">
+              <span class="priority-icon material-icons">{{ PriorityIcons[request.priority] }}</span>
+              {{ PriorityTranslationKeys[request.priority] | translate }}
+            </span>
+          </td>
+          <td class="date-cell">
+            <span class="cell-icon material-icons">calendar_today</span>
+            {{ formatDate(request.createdAt) }}
+          </td>
+          <td class="date-cell">
+            <span class="cell-icon material-icons">schedule</span>
+            {{ formatDate(request.updatedAt) }}
+          </td>
+          <td class="action-cell">
+            <button
+              type="button"
+              class="icon-btn"
+              (click)="historyOpen.emit(request)"
+              [attr.aria-label]="'HISTORY.OPEN' | translate:{ id: request.id }"
+              [title]="'HISTORY.OPEN' | translate:{ id: request.id }"
+            >
+              <span class="material-icons">history</span>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

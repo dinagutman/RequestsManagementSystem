@@ -1,0 +1,48 @@
+# ==============================================
+# .NET
+# ==============================================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.dll
+*.exe
+*.pdb
+
+# ==============================================
+# Node / Angular
+# ==============================================
+node_modules/
+dist/
+.angular/
+npm-debug.log
+yarn-error.log
+
+# ==============================================
+# IDE
+# ==============================================
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ==============================================
+# OS
+# ==============================================
+.DS_Store
+Thumbs.db
+
+# ==============================================
+# Secrets (NEVER commit!)
+# ==============================================
+# appsettings.Production.json  # Uncomment if it contains secrets
+*.pfx
+*.key
+*.pem

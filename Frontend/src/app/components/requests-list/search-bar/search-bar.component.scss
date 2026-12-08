@@ -1,0 +1,143 @@
+// ============================================
+// 🔍 Search Bar - Aligned with Filters
+// ============================================
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  // Same width as 4 filter cards + gaps: (210*3 + 170) + (16*3)
+  width: calc(210px + 210px + 210px + 170px + 16px + 16px + 16px);
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(45, 106, 79, 0.12);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  flex: 1;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba(45, 106, 79, 0.18);
+  }
+
+  &:focus-within {
+    border-color: #2d6a4f;
+    box-shadow: 0 6px 24px rgba(45, 106, 79, 0.2);
+  }
+}
+
+.search-icon {
+  position: absolute;
+  right: 20px;
+  font-size: 24px;
+  color: #40916c;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 56px 16px 24px;
+  border: none;
+  font-size: 16px;
+  background: transparent;
+  color: #1a4731;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+}
+
+// ============================================
+// Clear Filters Button
+// ============================================
+
+.clear-filters-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 20px;
+  border: 2px solid #40916c;
+  border-radius: 50px;
+  background: white;
+  color: #2d6a4f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(45, 106, 79, 0.12);
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    background: #2d6a4f;
+    color: white;
+    box-shadow: 0 6px 24px rgba(45, 106, 79, 0.2);
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #9ca3af;
+    color: #9ca3af;
+    box-shadow: none;
+  }
+}
+
+// ============================================
+// Responsive
+// ============================================
+
+@media (max-width: 1024px) {
+  .search-row {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-row {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-input {
+    padding: 14px 48px 14px 16px;
+    font-size: 15px;
+  }
+
+  .search-icon {
+    right: 14px;
+    font-size: 22px;
+  }
+
+  .clear-filters-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,23 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ 'APP.TITLE' | translate }}</h1>
+    <!-- No login yet: the name is saved in the audit (ChangedBy) of every status change. -->
+    <div class="user-box">
+      <label for="user-name">{{ 'APP.USER_NAME' | translate }}:</label>
+      <input
+        #userInput
+        id="user-name"
+        type="text"
+        maxlength="100"
+        [value]="currentUser.userName()"
+        [placeholder]="'APP.USER_NAME_PLACEHOLDER' | translate"
+        (change)="currentUser.setUserName(userInput.value)"
+      >
+    </div>
+  </header>
+
+  <main class="app-content">
+    <app-aggregation-panel></app-aggregation-panel>
+    <app-requests-list></app-requests-list>
+  </main>
+</div>
